@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package search;
+
+option go_package = "./gen/github;search";
+
+service GithubSearchService {
+  // Search performs a GitHub code search.
+  rpc Search (SearchRequest) returns (SearchResponse);
+}
+
+
+// SearchRequest defines the input parameters for a GitHub code search.
+message SearchRequest {
+  // search keyword
+  string search_term = 1; // required
+
+  // Github username
+  string user = 2; // optional
+
+  // The page number of the results to fetch. Default: 1
+  int32 page = 3;  // optional (default: 1)
+
+  // The number of results per page (max 100). Default: 30.
+  int32 per_page = 4; // optional (default: 30, max: 100)
+}
+
+// SearchResponse contains the search results.
+message SearchResponse {
+  repeated Result results = 1;
+}
+
+message Result {
+  // URL to the file on GitHub.
+  string file_url = 1;
+
+  // Github repo url where the code is found.
+  string repo = 2;
+}
